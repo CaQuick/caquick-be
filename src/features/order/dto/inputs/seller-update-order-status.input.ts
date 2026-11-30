@@ -1,14 +1,20 @@
-import { IsEnum, IsOptional, IsString } from 'class-validator';
+import { IsIn, IsOptional, IsString } from 'class-validator';
 
-import { OrderStatus } from '@/generated/prisma/client';
+const ORDER_STATUSES = [
+  'SUBMITTED',
+  'CONFIRMED',
+  'MADE',
+  'PICKED_UP',
+  'CANCELED',
+] as const;
+type SellerOrderStatusInput = (typeof ORDER_STATUSES)[number];
 
 export class SellerUpdateOrderStatusInput {
   @IsString()
   orderId!: string;
 
-  // 전이 가능 여부는 정책(assertTransition)이 판정한다
-  @IsEnum(OrderStatus)
-  toStatus!: OrderStatus;
+  @IsIn(ORDER_STATUSES)
+  toStatus!: SellerOrderStatusInput;
 
   @IsOptional()
   @IsString()

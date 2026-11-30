@@ -53,7 +53,6 @@ describe('OrderSubscriptionService (real DB)', () => {
   }
 
   const event: SellerOrderUpdateEvent = {
-    kind: 'SUBMITTED',
     orderId: '1',
     orderNumber: 'ORD-1',
     status: 'SUBMITTED',
@@ -61,8 +60,6 @@ describe('OrderSubscriptionService (real DB)', () => {
     buyerName: '차차',
     totalPrice: 10000,
     productName: '케이크',
-    hasCustom: false,
-    confirmDeadlineAt: null,
     updatedAt: '2026-09-16T07:00:00.000Z',
   };
 

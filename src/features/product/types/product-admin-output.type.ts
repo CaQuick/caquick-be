@@ -6,7 +6,6 @@ import type {
   BannerLinkType,
   BannerPlacement,
   CategoryType,
-  CustomMode,
 } from '@/generated/prisma/client';
 
 export interface AdminBannerOutput {
@@ -37,8 +36,7 @@ export interface AdminProductOutput {
   regularPrice: number;
   salePrice: number | null;
   currency: string;
-  customMode: CustomMode;
-  thumbnailUrl: string | null;
+  baseDesignImageUrl: string | null;
   isActive: boolean;
   createdAt: Date;
   updatedAt: Date;

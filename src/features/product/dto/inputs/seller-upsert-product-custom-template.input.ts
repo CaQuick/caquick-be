@@ -9,5 +9,5 @@ export class SellerUpsertProductCustomTemplateInput {
 
   @IsOptional()
   @IsBoolean()
-  freeEditEnabled?: boolean | null;
+  isActive?: boolean;
 }

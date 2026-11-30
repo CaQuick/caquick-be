@@ -1,15 +1,11 @@
-import {
-  IsBoolean,
-  IsDate,
-  IsEnum,
-  IsOptional,
-  IsString,
-  MaxLength,
-} from 'class-validator';
+import { IsDate, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
 
 import { MAX_KEYWORD_LENGTH } from '@/common/constants/list-search.constants';
 import { CursorInput } from '@/common/dto/inputs/cursor.input';
-import { OrderStatus } from '@/generated/prisma/client';
+import {
+  ORDER_STATUSES,
+  type OrderStatusValue,
+} from '@/features/order/constants/order-admin.constants';
 
 export class AdminOrderListInput extends CursorInput {
   @IsOptional()
@@ -18,12 +14,8 @@ export class AdminOrderListInput extends CursorInput {
   keyword?: string;
 
   @IsOptional()
-  @IsEnum(OrderStatus)
-  status?: OrderStatus;
-
-  @IsOptional()
-  @IsBoolean()
-  inProgress?: boolean;
+  @IsIn(ORDER_STATUSES)
+  status?: OrderStatusValue;
 
   @IsOptional()
   @IsString()

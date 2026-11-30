@@ -31,6 +31,10 @@ export class SellerUpdateProductInput {
   currency?: string;
 
   @IsOptional()
+  @IsString()
+  baseDesignImageUrl?: string;
+
+  @IsOptional()
   @IsInt()
   @Min(1)
   preparationTimeMinutes?: number;
