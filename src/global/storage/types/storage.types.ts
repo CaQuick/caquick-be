@@ -4,11 +4,7 @@ export type UploadPurpose =
   | 'REVIEW_VIDEO'
   | 'PRODUCT_IMAGE'
   | 'STORE_IMAGE'
-  | 'BANNER_IMAGE'
-  | 'ORDER_CUSTOM_RENDER'
-  | 'ORDER_CUSTOM_COMPOSITE'
-  | 'ORDER_CUSTOM_REFERENCE'
-  | 'CONVERSATION_IMAGE';
+  | 'BANNER_IMAGE';
 
 export interface CreateUploadUrlInput {
   accountId: bigint;
@@ -28,9 +24,4 @@ export interface UploadPolicy {
   keyPrefix: string;
   maxSizeBytes: number;
   allowedContentTypes: readonly string[];
-}
-
-export interface ImageDimensions {
-  width: number;
-  height: number;
 }

@@ -1,16 +1,20 @@
-import { IsDate, IsEnum, IsOptional, IsString } from 'class-validator';
+import { IsDate, IsIn, IsOptional, IsString } from 'class-validator';
 
 import { CursorInput } from '@/common/dto/inputs/cursor.input';
-import { OrderStatus } from '@/generated/prisma/client';
+
+const ORDER_STATUSES = [
+  'SUBMITTED',
+  'CONFIRMED',
+  'MADE',
+  'PICKED_UP',
+  'CANCELED',
+] as const;
+type SellerOrderStatusInput = (typeof ORDER_STATUSES)[number];
 
 export class SellerOrderListInput extends CursorInput {
   @IsOptional()
-  @IsEnum(OrderStatus)
-  status?: OrderStatus;
-
-  @IsOptional()
-  @IsString()
-  buyerAccountId?: string;
+  @IsIn(ORDER_STATUSES)
+  status?: SellerOrderStatusInput;
 
   @IsOptional()
   @IsDate()

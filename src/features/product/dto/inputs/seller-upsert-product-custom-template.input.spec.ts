@@ -18,11 +18,11 @@ describe('SellerUpsertProductCustomTemplateInput', () => {
     expect(await validate(dto)).toHaveLength(0);
   });
 
-  it.each([true, false, null])('freeEditEnabled %s 통과', async (value) => {
+  it('isActive 포함 통과', async () => {
     const dto = build({
       productId: '1',
       baseImageUrl: 'https://x/y.jpg',
-      freeEditEnabled: value,
+      isActive: false,
     });
     expect(await validate(dto)).toHaveLength(0);
   });

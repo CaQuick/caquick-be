@@ -1,6 +1,6 @@
 import { Args, Query, Resolver } from '@nestjs/graphql';
 
-import { parseId, parseOptionalId } from '@/common/utils/id-parser';
+import { parseId } from '@/common/utils/id-parser';
 import { StorePickupScheduleService } from '@/features/store/services/store-pickup-schedule.service';
 import type {
   PickupCalendar,
@@ -15,25 +15,15 @@ export class StorePickupScheduleQueryResolver {
   pickupCalendar(
     @Args('storeId') storeId: string,
     @Args('yearMonth') yearMonth: string,
-    @Args('productId') productId?: string | null,
   ): Promise<PickupCalendar> {
-    return this.service.pickupCalendar(
-      parseId(storeId),
-      yearMonth,
-      parseOptionalId(productId),
-    );
+    return this.service.pickupCalendar(parseId(storeId), yearMonth);
   }
 
   @Query('pickupTimeSlots')
   pickupTimeSlots(
     @Args('storeId') storeId: string,
     @Args('date') date: string,
-    @Args('productId') productId?: string | null,
   ): Promise<PickupTimeSlots> {
-    return this.service.pickupTimeSlots(
-      parseId(storeId),
-      date,
-      parseOptionalId(productId),
-    );
+    return this.service.pickupTimeSlots(parseId(storeId), date);
   }
 }

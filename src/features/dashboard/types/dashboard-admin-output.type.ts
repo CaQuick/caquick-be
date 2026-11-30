@@ -1,4 +1,3 @@
-import type { AdminOrderStatusCounts } from '@/features/order';
 import type {
   AccountType,
   AuditActionType,
@@ -26,7 +25,13 @@ export interface AdminDashboardSummaryOutput {
   to: Date;
   newUserCount: number;
   newSellerCount: number;
-  orderCounts: AdminOrderStatusCounts;
+  orderCounts: {
+    submitted: number;
+    confirmed: number;
+    made: number;
+    pickedUp: number;
+    canceled: number;
+  };
   orderAmountSum: number;
   activeStoreCount: number;
   activeProductCount: number;
