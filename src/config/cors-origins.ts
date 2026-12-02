@@ -6,6 +6,7 @@
 export const PROD_ALLOWED_ORIGINS: readonly string[] = [
   'https://caquick.com',
   'https://admin.caquick.com',
+  'https://seller.caquick.com',
   'https://www.caquick.site',
   'https://caquick.site',
   'https://caquick-fe.vercel.app',
